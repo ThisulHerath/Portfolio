@@ -24,6 +24,8 @@ html {
   scrollbar-gutter: stable;
 }
 
+html.programmatic-scroll { scroll-behavior: auto; }
+
 body {
   background:
     radial-gradient(circle at 50% -20%, rgba(99,179,237,0.07), transparent 34%),
@@ -63,8 +65,8 @@ a:active { transition-duration: 80ms !important; }
 /* Reveal animations */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.55s cubic-bezier(.22,1,.36,1), transform 0.55s cubic-bezier(.22,1,.36,1);
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.7s cubic-bezier(.22,1,.36,1), transform 0.7s cubic-bezier(.22,1,.36,1);
   will-change: opacity, transform;
 }
 .reveal.visible {
@@ -78,8 +80,8 @@ a:active { transition-duration: 80ms !important; }
 }
 .reveal-left {
   opacity: 0;
-  transform: translateX(-28px);
-  transition: opacity 0.58s cubic-bezier(.22,1,.36,1), transform 0.58s cubic-bezier(.22,1,.36,1);
+  transform: translate3d(-20px, 0, 0);
+  transition: opacity 0.72s cubic-bezier(.22,1,.36,1), transform 0.72s cubic-bezier(.22,1,.36,1);
   will-change: opacity, transform;
 }
 .reveal-left.visible {
@@ -89,8 +91,8 @@ a:active { transition-duration: 80ms !important; }
 }
 .reveal-right {
   opacity: 0;
-  transform: translateX(28px);
-  transition: opacity 0.58s cubic-bezier(.22,1,.36,1), transform 0.58s cubic-bezier(.22,1,.36,1);
+  transform: translate3d(20px, 0, 0);
+  transition: opacity 0.72s cubic-bezier(.22,1,.36,1), transform 0.72s cubic-bezier(.22,1,.36,1);
   will-change: opacity, transform;
 }
 .reveal-right.visible {
@@ -242,6 +244,14 @@ html.is-scrolling .signal-map .signal-core i {
   animation-play-state: paused !important;
 }
 
+html.is-scrolling .hero-orb,
+html.is-scrolling .hero-system *,
+html.is-scrolling .project-reel *,
+html.is-scrolling .holiday-light,
+html.is-scrolling .winter-icon {
+  animation-play-state: paused !important;
+}
+
 .gradient-text {
   background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
   background-size: 200% 200%;
@@ -299,12 +309,12 @@ html.is-scrolling .signal-map .signal-core i {
   .contact-subtitle { font-size: 16px; }
 
   @supports (content-visibility: auto) {
-    .about { contain-intrinsic-size: auto 1500px; }
-    .workflow-lab { contain-intrinsic-size: auto 1250px; }
-    .signal-map { contain-intrinsic-size: auto 1350px; }
-    .skills { contain-intrinsic-size: auto 1900px; }
-    .projects { contain-intrinsic-size: auto 5600px; }
-    .contact { contain-intrinsic-size: auto 1450px; }
+    .about { contain-intrinsic-size: auto 2250px; }
+    .workflow-lab { contain-intrinsic-size: auto 1670px; }
+    .signal-map { contain-intrinsic-size: auto 1200px; }
+    .skills { contain-intrinsic-size: auto 2350px; }
+    .projects { contain-intrinsic-size: auto 5350px; }
+    .contact { contain-intrinsic-size: auto 1650px; }
   }
 }
 

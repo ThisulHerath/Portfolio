@@ -20,19 +20,35 @@ export default function App() {
   const [activeSection, setActiveSection] = useState("hero");
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection((current) => current === entry.target.id ? current : entry.target.id);
-          }
-        });
-      },
-      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
-    );
+    const sections = Array.from(document.querySelectorAll("section[id]"));
+    let frame = 0;
 
-    document.querySelectorAll("section[id]").forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const updateActiveSection = () => {
+      frame = 0;
+      const anchor = Math.min(window.innerHeight * 0.38, 360);
+      let nextSection = sections[0]?.id || "hero";
+
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= anchor) nextSection = section.id;
+        else break;
+      }
+
+      setActiveSection((current) => current === nextSection ? current : nextSection);
+    };
+
+    const queueUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateActiveSection);
+    };
+
+    window.addEventListener("scroll", queueUpdate, { passive: true });
+    window.addEventListener("resize", queueUpdate, { passive: true });
+    updateActiveSection();
+
+    return () => {
+      window.removeEventListener("scroll", queueUpdate);
+      window.removeEventListener("resize", queueUpdate);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (

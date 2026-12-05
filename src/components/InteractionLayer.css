@@ -6,6 +6,36 @@
   pointer-events: none;
 }
 
+.scroll-lens {
+  position: fixed;
+  inset: 0;
+  z-index: 179;
+  overflow: hidden;
+  opacity: calc(var(--scroll-energy, 0) * .24);
+  transform: translate3d(0, var(--scroll-shift, 0), 0);
+  transition: opacity .18s ease-out, transform .18s ease-out;
+  will-change: opacity, transform;
+}
+
+.scroll-lens i {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  height: 90px;
+  border-radius: 50%;
+  filter: blur(22px);
+}
+
+.scroll-lens i:first-child {
+  top: -76px;
+  background: radial-gradient(ellipse, rgba(99,179,237,.7), transparent 70%);
+}
+
+.scroll-lens i:last-child {
+  bottom: -76px;
+  background: radial-gradient(ellipse, rgba(159,122,234,.58), transparent 70%);
+}
+
 .click-ripple {
   position: fixed;
   width: 18px;
@@ -61,51 +91,21 @@
 
 section.section-in-view::after { animation-play-state: running; }
 
-@supports (animation-timeline: view()) {
-  .section-header {
-    animation-name: view-heading-in;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-timeline: view();
-    animation-range: entry 4% cover 28%;
-  }
-
-  .journey-board,
-  .lab-console,
-  .skill-card,
-  .project-card,
-  .availability-card,
-  .contact-form {
-    animation-name: view-depth-in;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 32%;
-  }
-}
-
 @keyframes click-wave {
   0% { opacity: .9; transform: translate(-50%,-50%) scale(.2); }
   100% { opacity: 0; transform: translate(-50%,-50%) scale(5); }
 }
 @keyframes stamp-pulse { 50% { opacity: .28; transform: scaleX(.55); } }
-@keyframes view-depth-in {
-  from { translate: 0 28px; opacity: .58; }
-  to { translate: 0 0; opacity: 1; }
-}
-
-@keyframes view-heading-in {
-  from { translate: 0 24px; opacity: .35; }
-  to { translate: 0 0; opacity: 1; }
-}
-
 @media (max-width: 900px), (pointer: coarse) {
   .scroll-hud,
   .interface-stamp { display: none; }
+
+  .scroll-lens i { filter: blur(14px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .scroll-hud,
   .interface-stamp,
-  .click-effects { display: none; }
+  .click-effects,
+  .scroll-lens { display: none; }
 }

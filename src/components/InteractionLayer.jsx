@@ -10,6 +10,9 @@ export default function InteractionLayer({ activeSection }) {
     const root = document.documentElement;
     let scrollFrame = 0;
     let scrollIdleTimer = 0;
+    let previousScrollY = window.scrollY;
+    let previousTime = performance.now();
+    let scrollEnergy = 0;
 
     const createRipple = (event) => {
       if (
@@ -29,16 +32,30 @@ export default function InteractionLayer({ activeSection }) {
     const updateScroll = () => {
       root.classList.add("is-scrolling");
       window.clearTimeout(scrollIdleTimer);
-      scrollIdleTimer = window.setTimeout(() => root.classList.remove("is-scrolling"), 140);
+      scrollIdleTimer = window.setTimeout(() => {
+        root.classList.remove("is-scrolling");
+        scrollEnergy = 0;
+        root.style.setProperty("--scroll-energy", "0");
+        root.style.setProperty("--scroll-shift", "0px");
+      }, 140);
       if (scrollFrame) return;
       scrollFrame = requestAnimationFrame(() => {
+        const now = performance.now();
+        const deltaY = window.scrollY - previousScrollY;
+        const deltaTime = Math.max(now - previousTime, 16);
+        const velocity = deltaY / deltaTime;
+        scrollEnergy += (Math.min(Math.abs(velocity) / 2.2, 1) - scrollEnergy) * 0.32;
         const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
         const progress = Math.min(Math.max(window.scrollY / max, 0), 1);
         root.style.setProperty("--page-progress", progress.toFixed(4));
         root.style.setProperty("--page-parallax", `${Math.round(progress * -130)}px`);
         root.style.setProperty("--signal-parallax", `${Math.round(progress * -46)}px`);
+        root.style.setProperty("--scroll-energy", scrollEnergy.toFixed(3));
+        root.style.setProperty("--scroll-shift", `${Math.sign(deltaY) * Math.min(Math.abs(velocity) * 4, 9)}px`);
         progressRef.current?.style.setProperty("--hud-progress", progress);
         if (percentageRef.current) percentageRef.current.textContent = `${String(Math.round(progress * 100)).padStart(3, "0")}%`;
+        previousScrollY = window.scrollY;
+        previousTime = now;
         scrollFrame = 0;
       });
     };
@@ -60,6 +77,7 @@ export default function InteractionLayer({ activeSection }) {
   return (
     <div className="interaction-layer" aria-hidden="true">
       <div ref={effectsRef} className="click-effects" />
+      <div className="scroll-lens"><i /><i /></div>
       <div className="scroll-hud">
         <span>{activeSection.toUpperCase()}</span>
         <div ref={progressRef} className="hud-track"><i /></div>

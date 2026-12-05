@@ -165,7 +165,8 @@ export default function SeasonalLayer() {
 
     const draw = (time) => {
       if (!running) return;
-      paint(time);
+      if (document.documentElement.classList.contains("is-scrolling")) previousTime = time;
+      else paint(time);
       frame = window.requestAnimationFrame(draw);
     };
 
