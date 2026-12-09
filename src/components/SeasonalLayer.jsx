@@ -165,8 +165,7 @@ export default function SeasonalLayer() {
 
     const draw = (time) => {
       if (!running) return;
-      if (document.documentElement.classList.contains("is-scrolling")) previousTime = time;
-      else paint(time);
+      paint(time);
       frame = window.requestAnimationFrame(draw);
     };
 
@@ -177,7 +176,7 @@ export default function SeasonalLayer() {
     };
 
     const start = () => {
-      if (running || document.hidden || motionQuery.matches) return;
+      if (running || document.hidden || motionQuery.matches || document.documentElement.classList.contains("is-scrolling")) return;
       running = true;
       previousTime = 0;
       frame = window.requestAnimationFrame(draw);
@@ -199,6 +198,8 @@ export default function SeasonalLayer() {
     }
     document.addEventListener("visibilitychange", updateVisibility);
     window.addEventListener("resize", queueResize, { passive: true });
+    window.addEventListener("portfolio-scroll-start", stop);
+    window.addEventListener("portfolio-scroll-end", start);
 
     return () => {
       stop();
@@ -207,6 +208,8 @@ export default function SeasonalLayer() {
       document.documentElement.removeEventListener("pointerleave", clearPointer);
       document.removeEventListener("visibilitychange", updateVisibility);
       window.removeEventListener("resize", queueResize);
+      window.removeEventListener("portfolio-scroll-start", stop);
+      window.removeEventListener("portfolio-scroll-end", start);
     };
   }, [enabled]);
 

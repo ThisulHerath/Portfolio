@@ -13,6 +13,8 @@ export default function InteractionLayer({ activeSection }) {
     let previousScrollY = window.scrollY;
     let previousTime = performance.now();
     let scrollEnergy = 0;
+    let maxScroll = 1;
+    let scrolling = false;
 
     const createRipple = (event) => {
       if (
@@ -30,13 +32,19 @@ export default function InteractionLayer({ activeSection }) {
     };
 
     const updateScroll = () => {
-      root.classList.add("is-scrolling");
+      if (!scrolling) {
+        scrolling = true;
+        root.classList.add("is-scrolling");
+        window.dispatchEvent(new Event("portfolio-scroll-start"));
+      }
       window.clearTimeout(scrollIdleTimer);
       scrollIdleTimer = window.setTimeout(() => {
+        scrolling = false;
         root.classList.remove("is-scrolling");
         scrollEnergy = 0;
         root.style.setProperty("--scroll-energy", "0");
         root.style.setProperty("--scroll-shift", "0px");
+        window.dispatchEvent(new Event("portfolio-scroll-end"));
       }, 140);
       if (scrollFrame) return;
       scrollFrame = requestAnimationFrame(() => {
@@ -45,8 +53,7 @@ export default function InteractionLayer({ activeSection }) {
         const deltaTime = Math.max(now - previousTime, 16);
         const velocity = deltaY / deltaTime;
         scrollEnergy += (Math.min(Math.abs(velocity) / 2.2, 1) - scrollEnergy) * 0.32;
-        const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-        const progress = Math.min(Math.max(window.scrollY / max, 0), 1);
+        const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
         root.style.setProperty("--page-progress", progress.toFixed(4));
         root.style.setProperty("--page-parallax", `${Math.round(progress * -130)}px`);
         root.style.setProperty("--signal-parallax", `${Math.round(progress * -46)}px`);
@@ -59,15 +66,24 @@ export default function InteractionLayer({ activeSection }) {
         scrollFrame = 0;
       });
     };
+
+    const updateMetrics = () => {
+      maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+    };
+
+    const sizeObserver = new ResizeObserver(updateMetrics);
+    sizeObserver.observe(document.body);
     window.addEventListener("pointerdown", createRipple, { passive: true });
     window.addEventListener("scroll", updateScroll, { passive: true });
-    window.addEventListener("resize", updateScroll, { passive: true });
+    window.addEventListener("resize", updateMetrics, { passive: true });
+    updateMetrics();
     updateScroll();
 
     return () => {
       window.removeEventListener("pointerdown", createRipple);
       window.removeEventListener("scroll", updateScroll);
-      window.removeEventListener("resize", updateScroll);
+      window.removeEventListener("resize", updateMetrics);
+      sizeObserver.disconnect();
       if (scrollFrame) cancelAnimationFrame(scrollFrame);
       window.clearTimeout(scrollIdleTimer);
       root.classList.remove("is-scrolling");

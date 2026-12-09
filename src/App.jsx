@@ -21,15 +21,17 @@ export default function App() {
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll("section[id]"));
+    let sectionOffsets = [];
     let frame = 0;
+    let measureFrame = 0;
 
     const updateActiveSection = () => {
       frame = 0;
-      const anchor = Math.min(window.innerHeight * 0.38, 360);
-      let nextSection = sections[0]?.id || "hero";
+      const anchor = window.scrollY + Math.min(window.innerHeight * 0.38, 360);
+      let nextSection = sectionOffsets[0]?.id || "hero";
 
-      for (const section of sections) {
-        if (section.getBoundingClientRect().top <= anchor) nextSection = section.id;
+      for (const section of sectionOffsets) {
+        if (section.top <= anchor) nextSection = section.id;
         else break;
       }
 
@@ -40,14 +42,29 @@ export default function App() {
       if (!frame) frame = window.requestAnimationFrame(updateActiveSection);
     };
 
+    const measureSections = () => {
+      measureFrame = 0;
+      sectionOffsets = sections.map((section) => ({ id: section.id, top: section.offsetTop }));
+      queueUpdate();
+    };
+
+    const queueMeasure = () => {
+      if (!measureFrame) measureFrame = window.requestAnimationFrame(measureSections);
+    };
+
+    const resizeObserver = new ResizeObserver(queueMeasure);
+    sections.forEach((section) => resizeObserver.observe(section));
+
     window.addEventListener("scroll", queueUpdate, { passive: true });
-    window.addEventListener("resize", queueUpdate, { passive: true });
-    updateActiveSection();
+    window.addEventListener("resize", queueMeasure, { passive: true });
+    measureSections();
 
     return () => {
       window.removeEventListener("scroll", queueUpdate);
-      window.removeEventListener("resize", queueUpdate);
+      window.removeEventListener("resize", queueMeasure);
+      resizeObserver.disconnect();
       if (frame) window.cancelAnimationFrame(frame);
+      if (measureFrame) window.cancelAnimationFrame(measureFrame);
     };
   }, []);
 

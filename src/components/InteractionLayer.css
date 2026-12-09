@@ -23,7 +23,6 @@
   right: 8%;
   height: 90px;
   border-radius: 50%;
-  filter: blur(22px);
 }
 
 .scroll-lens i:first-child {
@@ -98,9 +97,8 @@ section.section-in-view::after { animation-play-state: running; }
 @keyframes stamp-pulse { 50% { opacity: .28; transform: scaleX(.55); } }
 @media (max-width: 900px), (pointer: coarse) {
   .scroll-hud,
-  .interface-stamp { display: none; }
-
-  .scroll-lens i { filter: blur(14px); }
+  .interface-stamp,
+  .scroll-lens { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
