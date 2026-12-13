@@ -58,6 +58,7 @@ export default function SeasonalLayer() {
     let width = window.innerWidth;
     let height = window.innerHeight;
     let flakes = [];
+    let flakeGroups = [];
     let frame = 0;
     let resizeFrame = 0;
     let previousTime = 0;
@@ -71,11 +72,12 @@ export default function SeasonalLayer() {
       { alpha: 0.52, radius: [0.85, 1.45], speed: [30, 47], drift: [7, 12] },
       { alpha: 0.82, radius: [1.35, 2.35], speed: [48, 72], drift: [11, 18] },
     ];
+    flakeGroups = snowLayers.map(() => []);
 
     const randomBetween = ([minimum, maximum]) => minimum + Math.random() * (maximum - minimum);
 
-    const resetFlake = (flake = {}, randomY = false) => {
-      const layer = Math.min(Math.floor(Math.random() * snowLayers.length), snowLayers.length - 1);
+    const resetFlake = (flake = {}, randomY = false, requestedLayer) => {
+      const layer = requestedLayer ?? flake.layer ?? Math.min(Math.floor(Math.random() * snowLayers.length), snowLayers.length - 1);
       const settings = snowLayers[layer];
 
       flake.layer = layer;
@@ -102,6 +104,7 @@ export default function SeasonalLayer() {
       const economical = limitedCPU || connection?.saveData;
       const count = isMobile ? (economical ? 22 : 30) : (economical ? 46 : 64);
       flakes = Array.from({ length: count }, (_, index) => resetFlake(flakes[index], true));
+      flakeGroups = snowLayers.map((_, layer) => flakes.filter((flake) => flake.layer === layer));
     };
 
     const queueResize = () => {
@@ -128,33 +131,28 @@ export default function SeasonalLayer() {
       const delta = shouldMove && previousTime ? Math.min((time - previousTime) / 1000, 0.034) : 0;
       previousTime = time;
       context.clearRect(0, 0, width, height);
-
-      flakes.forEach((flake) => {
-        if (shouldMove && pointerActive) {
-          const distanceX = flake.x - pointerX;
-          const distanceY = flake.y - pointerY;
-          const distanceSquared = distanceX * distanceX + distanceY * distanceY;
-
-          if (distanceSquared < 19000) {
-            const force = (19000 - distanceSquared) / 19000;
-            flake.x += Math.sign(distanceX || 1) * force * (36 + flake.layer * 12) * delta;
-          }
-        }
-
-        flake.y += flake.speed * delta;
-        flake.x += Math.sin(time * 0.00055 + flake.phase) * flake.drift * delta;
-
-        if (flake.y > height + 8) resetFlake(flake, false);
-        if (flake.x < -8) flake.x = width + 8;
-        if (flake.x > width + 8) flake.x = -8;
-      });
-
       context.fillStyle = "#dff5ff";
       snowLayers.forEach((settings, layer) => {
         context.globalAlpha = settings.alpha;
         context.beginPath();
-        flakes.forEach((flake) => {
-          if (flake.layer !== layer) return;
+        flakeGroups[layer].forEach((flake) => {
+          if (shouldMove && pointerActive) {
+            const distanceX = flake.x - pointerX;
+            const distanceY = flake.y - pointerY;
+            const distanceSquared = distanceX * distanceX + distanceY * distanceY;
+
+            if (distanceSquared < 19000) {
+              const force = (19000 - distanceSquared) / 19000;
+              flake.x += Math.sign(distanceX || 1) * force * (36 + layer * 12) * delta;
+            }
+          }
+
+          flake.y += flake.speed * delta;
+          flake.x += Math.sin(time * 0.00055 + flake.phase) * flake.drift * delta;
+
+          if (flake.y > height + 8) resetFlake(flake, false, layer);
+          if (flake.x < -8) flake.x = width + 8;
+          if (flake.x > width + 8) flake.x = -8;
           context.moveTo(flake.x + flake.radius, flake.y);
           context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
         });
@@ -176,7 +174,7 @@ export default function SeasonalLayer() {
     };
 
     const start = () => {
-      if (running || document.hidden || motionQuery.matches || document.documentElement.classList.contains("is-scrolling")) return;
+      if (running || document.hidden || motionQuery.matches) return;
       running = true;
       previousTime = 0;
       frame = window.requestAnimationFrame(draw);
@@ -198,8 +196,6 @@ export default function SeasonalLayer() {
     }
     document.addEventListener("visibilitychange", updateVisibility);
     window.addEventListener("resize", queueResize, { passive: true });
-    window.addEventListener("portfolio-scroll-start", stop);
-    window.addEventListener("portfolio-scroll-end", start);
 
     return () => {
       stop();
@@ -208,8 +204,6 @@ export default function SeasonalLayer() {
       document.documentElement.removeEventListener("pointerleave", clearPointer);
       document.removeEventListener("visibilitychange", updateVisibility);
       window.removeEventListener("resize", queueResize);
-      window.removeEventListener("portfolio-scroll-start", stop);
-      window.removeEventListener("portfolio-scroll-end", start);
     };
   }, [enabled]);
 
