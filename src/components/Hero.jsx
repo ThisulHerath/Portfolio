@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { smoothScrollToSection } from "../utils/smoothScroll";
-import { projects } from "../projects";
-import { AtlasFilm } from "./Atlas";
+import { atlas, projects } from "../projects";
+import ProjectWalkthrough from "./ProjectWalkthrough";
 import "./Hero.css";
 
 const signals = [
@@ -81,7 +81,7 @@ export default function Hero() {
           </div>
 
           <div className="hero-proof" aria-label="Portfolio summary">
-            <AtlasFilm teaser />
+            <ProjectWalkthrough project={atlas} teaser />
             <div><strong>{String(projects.length).padStart(2, "0")}</strong><span>Selected builds</span></div>
           </div>
         </div>

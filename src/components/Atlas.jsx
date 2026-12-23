@@ -1,14 +1,5 @@
-import { useEffect, useId, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { atlas } from "../projects";
+import { useId } from "react";
 import "./Atlas.css";
-
-const scenes = [
-  ["Lanka Gem Atlas", "How can an exporter find the right guidance across Sri Lanka’s gem industry?"],
-  ["Gather the sources", "The copilot turns five official PDFs and web pages into searchable passages, keeping their source links."],
-  ["Find the evidence", "Keyword and semantic search each return up to 20 passages. MiniLM reranks the combined results."],
-  ["Trace the answer", "Azure OpenAI writes an answer from the selected passages. Readers can follow citations back to the source."],
-];
 
 export function AtlasArt() {
   const id = useId();
@@ -57,102 +48,5 @@ export function AtlasArt() {
         <path className="atlas-glint" fill="white" stroke="none" d="M188 24 191 52 220 55 191 58 188 86 185 58 156 55 185 52Z" />
       </g>
     </svg>
-  );
-}
-
-function SceneArt({ scene }) {
-  if (scene === 0) return <AtlasArt />;
-  if (scene === 1) return (
-    <div className="atlas-sources">
-      {["EDB", "NGJA", "Customs"].map((name) => <span key={name}>{name}<i /><i /><i /></span>)}
-    </div>
-  );
-  if (scene === 2) return (
-    <div className="atlas-search">
-      <span>TF-IDF</span><span>FastEmbed</span><b>MiniLM</b>
-    </div>
-  );
-  return (
-    <div className="atlas-answer">
-      <small>ANSWER / SOURCES</small>
-      <i /><i /><i />
-      <span>[1] EDB · Gem Export Procedure ↗</span>
-    </div>
-  );
-}
-
-function FilmDialog({ onClose }) {
-  const dialog = useRef(null);
-  const [scene, setScene] = useState(0);
-  const [playing, setPlaying] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const [ended, setEnded] = useState(false);
-
-  useEffect(() => {
-    dialog.current.showModal();
-    const pauseWhenHidden = () => {
-      if (document.hidden) setPlaying(false);
-    };
-    document.addEventListener("visibilitychange", pauseWhenHidden);
-    return () => document.removeEventListener("visibilitychange", pauseWhenHidden);
-  }, []);
-
-  const advance = () => {
-    if (scene < scenes.length - 1) setScene(scene + 1);
-    else {
-      setEnded(true);
-      setPlaying(false);
-    }
-  };
-
-  return (
-    <dialog className="atlas-film" ref={dialog} aria-label="Lanka Gem Atlas project film"
-      onClose={onClose} onClick={(event) => {
-        if (event.target === dialog.current) dialog.current.close();
-      }}>
-      <div className={playing ? "film-player" : "film-player paused"}>
-        <header>
-          <span>TH / PROJECT FILM &nbsp; 0{scene + 1} / 04</span>
-          <button type="button" aria-label="Close film" onClick={() => dialog.current.close()}>×</button>
-        </header>
-        <div className="film-shot" key={scene}>
-          <div className="film-art" aria-hidden="true"><SceneArt scene={scene} /></div>
-          <div className="film-caption">
-            <h2>{scenes[scene][0]}</h2>
-            <p>{scenes[scene][1]}</p>
-          </div>
-        </div>
-        <div className="film-timeline" aria-label="Scenes">
-          {scenes.map(([title], index) => (
-            <button type="button" key={title} aria-label={title} aria-current={scene === index ? "step" : undefined}
-              onClick={() => { setScene(index); setEnded(false); }}>
-              {scene === index && !ended ? <i onAnimationEnd={advance} /> : index < scene || ended ? <i className="played" /> : null}
-            </button>
-          ))}
-        </div>
-        <footer>
-          <button type="button" onClick={() => {
-            if (ended) { setScene(0); setEnded(false); }
-            setPlaying(!playing);
-          }}>{ended ? "Replay" : playing ? "Pause" : "Play"}</button>
-          <a href={atlas.repo} target="_blank" rel="noreferrer">View on GitHub ↗</a>
-        </footer>
-      </div>
-    </dialog>
-  );
-}
-
-export function AtlasFilm({ teaser = false }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <button type="button" className="atlas-trigger" aria-haspopup="dialog" onClick={() => setOpen(true)}>
-        <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
-          <circle cx="19" cy="19" r="18" fill="#11284a" stroke="#72d9ff" />
-          <path d="M16 12.5 26 19 16 25.5Z" fill="#aff5ff" />
-        </svg>
-        <span>{teaser && <b>{atlas.title}</b>}Play project film · 0:20</span>
-      </button>
-      {open && createPortal(<FilmDialog onClose={() => setOpen(false)} />, document.body)}
-    </>
   );
 }

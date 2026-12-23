@@ -1,6 +1,12 @@
 export const atlas = {
   id: "lanka-gem-atlas",
   visual: "atlas",
+  walkthrough: [
+    { title: "Lanka Gem Atlas", text: "Where can an exporter check which documents they need to ship gems from Sri Lanka?" },
+    { title: "Gather the sources", text: "The copilot splits five official PDFs and web pages into searchable passages and preserves their source links.", sources: ["EDB", "NGJA", "Customs"] },
+    { title: "Find the evidence", text: "Keyword and semantic search each return up to 20 passages. MiniLM reranks the combined results.", flow: ["TF-IDF", "FastEmbed", "MiniLM"] },
+    { title: "Trace the answer", text: "Azure OpenAI writes an answer from those passages. Readers can follow citations to the original guides.", result: ["Cited source", "EDB · Gem Export Procedure"] },
+  ],
   metric: "5 official sources · 3 publishers",
   category: "ai",
   featured: true,
@@ -24,6 +30,12 @@ export const projects = [
   {
     id: "smart-solar",
     visual: "solar",
+    walkthrough: [
+      { title: "Smart Solar", text: "How does a homeowner’s rooftop survey become a solar proposal an engineer can review?" },
+      { title: "Inspect the site", text: "Homeowners submit a survey and photos. Staff assign a technician to check conditions at the site.", sources: ["Survey", "Photos", "Site visit"] },
+      { title: "Check the plan", text: "Rule-based LangGraph agents size the system, screen grid requirements and flag safety issues.", flow: ["Sizing", "Grid checks", "Safety review"] },
+      { title: "Review the proposal", text: "Engineers can approve, reject or request changes. Missing compliance evidence blocks approval.", result: ["Engineering review", "Approve · Revise · Reject"] },
+    ],
     metric: "4 cooperating services",
     category: "ai",
     featured: true,
@@ -45,6 +57,12 @@ export const projects = [
   {
     id: "churn-service",
     visual: "churn",
+    walkthrough: [
+      { title: "Churn prediction", text: "Which telecom customers might leave? This project turns a trained model into a prediction API." },
+      { title: "Prepare the records", text: "The pipeline cleans 7,043 customer records and turns contract details, tenure and charges into model inputs.", sources: ["Contract", "Tenure", "Charges"] },
+      { title: "Match the inputs", text: "FastAPI uses the saved feature list to put every request in the same column order used for training.", flow: ["Request", "Columns", "Prediction"] },
+      { title: "Ship the service", text: "GitHub Actions runs tests, builds the Docker image and publishes a tagged version to Docker Hub.", result: ["Docker Hub", "00pizzalover00/churn-service"] },
+    ],
     metric: "7,043 customer records",
     category: "ai",
     featured: true,
@@ -68,6 +86,12 @@ export const projects = [
   {
     id: "retail",
     visual: "retail",
+    walkthrough: [
+      { title: "7 Super City", text: "What should a store restock next? The platform brings sales forecasts and current inventory together." },
+      { title: "Track the shelves", text: "Staff record sales and track stock movements. Low-stock alerts draw attention to products running out.", sources: ["Sales", "Stock", "Alerts"] },
+      { title: "Forecast sales", text: "The retail app sends sales data to a Python service that uses scikit-learn to forecast demand.", flow: ["Sales data", "Python", "Forecast"] },
+      { title: "Plan a restock", text: "Staff can compare demand forecasts with available stock before deciding what to order from suppliers.", result: ["Stock planning", "Expected demand · Stock on hand"] },
+    ],
     metric: "Forecasting + operations",
     category: "ai",
     featured: true,
@@ -89,6 +113,12 @@ export const projects = [
   {
     id: "nlp",
     visual: "nlp",
+    walkthrough: [
+      { title: "Toxic comments", text: "How can a classifier flag toxic comments while limiting false alarms on ordinary conversations?" },
+      { title: "Turn text into features", text: "The notebook cleans comments, splits them into tokens and uses TF-IDF to weight the words.", sources: ["Clean", "Tokens", "TF-IDF"] },
+      { title: "Tune the classifier", text: "RandomOverSampler balances the classes. GridSearchCV compares settings for support vector classifiers.", flow: ["SVM", "LinearSVC", "GridSearchCV"] },
+      { title: "Inspect the errors", text: "Precision and recall show the trade-off between false alarms and missed comments. A confusion matrix shows both.", result: ["Evaluation", "Precision · Recall · F1"] },
+    ],
     metric: "5 evaluation metrics",
     category: "ai",
     title: "Toxic Comment Classification Pipeline",
@@ -109,6 +139,12 @@ export const projects = [
   {
     id: "emotion-detector",
     visual: "vision",
+    walkthrough: [
+      { title: "Facial expressions", text: "Upload a photo to see how a vision model scores seven facial expression categories." },
+      { title: "Send a photo", text: "The React interface sends an uploaded image to FastAPI. OpenCV prepares the image for analysis.", sources: ["React", "FastAPI", "OpenCV"] },
+      { title: "Find a face", text: "FER looks for a face and scores the expression. If it finds no face, the service reports that to the user.", flow: ["Image", "FER", "Face detection"] },
+      { title: "Read the scores", text: "The interface shows the highest-scoring label alongside the distribution. These scores describe a model prediction.", result: ["Example response", "Happy 95% · Neutral 4.5% · Sad 0.5%"] },
+    ],
     metric: "7 emotion signals",
     category: "ai",
     title: "Facial Emotion Detector",
@@ -129,6 +165,12 @@ export const projects = [
   {
     id: "univault",
     visual: "mobile",
+    walkthrough: [
+      { title: "UniVault", text: "A student has useful lecture notes. How can classmates find them and study together?" },
+      { title: "Share notes", text: "Students upload notes from a React Native app. The server stores files in Cloudinary and note details in MongoDB.", sources: ["PDF", "Image", "Document"] },
+      { title: "Find a resource", text: "Classmates search by subject and tags, check ratings and save useful notes in collections.", flow: ["Subject", "Tags", "Matching notes"] },
+      { title: "Study together", text: "Students can form a study group or request missing notes when they can’t find what they need.", result: ["Study group", "Share resources · Request notes"] },
+    ],
     metric: "7 MongoDB models",
     category: "software",
     title: "UniVault: Academic Resource Platform",

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useReveal } from "../hooks/useReveal";
 import { projects } from "../projects";
-import { AtlasArt, AtlasFilm } from "./Atlas";
+import { AtlasArt } from "./Atlas";
+import ProjectWalkthrough from "./ProjectWalkthrough";
 import "./Projects.css";
 
 const filters = [
@@ -88,6 +89,7 @@ export default function Projects() {
   const ref = useReveal();
   const visibleProjects = filter === "all" ? projects : projects.filter((project) => project.category === filter);
   const reelProjects = visibleProjects;
+  const currentProject = reelProjects[reelIndex];
 
   const changeFilter = (nextFilter) => {
     setFilter(nextFilter);
@@ -189,10 +191,11 @@ export default function Projects() {
 
           <div className="reel-footer" aria-live="polite">
             <div>
-              <span>{reelProjects[reelIndex]?.subtitle}</span>
-              <strong>{reelProjects[reelIndex]?.metric}</strong>
+              <span>{currentProject.subtitle}</span>
+              <strong>{currentProject.metric}</strong>
             </div>
-            <a href={reelProjects[reelIndex]?.repo} target="_blank" rel="noreferrer">
+            <ProjectWalkthrough project={currentProject} />
+            <a href={currentProject.repo} target="_blank" rel="noreferrer">
               View on GitHub
             </a>
           </div>
@@ -262,7 +265,7 @@ export default function Projects() {
                 </button>
 
                 <div className="card-links">
-                  {project.visual === "atlas" && <AtlasFilm />}
+                  <ProjectWalkthrough project={project} />
                   <a className="card-repo-link" href={project.repo} target="_blank" rel="noreferrer" style={{ color: project.color }}>GitHub repository</a>
                   {project.dockerImage ? <a className="card-repo-link" href={project.dockerImage} target="_blank" rel="noreferrer" style={{ color: project.color }}>Docker image</a> : null}
                   {project.dataset ? <a className="card-repo-link" href={project.dataset} target="_blank" rel="noreferrer" style={{ color: project.color }}>Dataset</a> : null}
