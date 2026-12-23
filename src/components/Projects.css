@@ -2,7 +2,7 @@
   --project-paper: #070b16;
   --project-ink: #e8f0fe;
   --project-muted: #93a6c8;
-  padding: 150px 32px 130px;
+  padding: clamp(50px, 7vh, 84px) 32px 110px;
   position: relative;
   overflow: hidden;
   border-radius: clamp(36px, 6vw, 92px) clamp(36px, 6vw, 92px) 0 0;
@@ -36,18 +36,10 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 32px;
-  margin-bottom: 48px;
+  margin-bottom: 28px;
 }
 
 .projects-heading-row .section-header { margin-bottom: 0; }
-
-.projects-intro {
-  max-width: 620px;
-  margin-top: 16px;
-  color: var(--project-muted);
-  font-size: 16px;
-  line-height: 1.7;
-}
 
 .projects .tag {
   border-color: rgba(99,179,237,.2);
@@ -97,7 +89,6 @@
 .project-reel {
   position: relative;
   overflow: hidden;
-  min-height: 690px;
   margin: 0 calc(50% - 50vw) 88px;
   border-block: 1px solid rgba(99,179,237,.12);
   background: linear-gradient(180deg, rgba(13,20,38,.42), rgba(5,8,16,.62));
@@ -149,7 +140,7 @@
 
 .reel-stage {
   position: relative;
-  height: 530px;
+  height: clamp(402px, 50vh, 480px);
   perspective: 1400px;
   transform-style: preserve-3d;
 }
@@ -254,7 +245,6 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
-  animation: projects-enter .42s cubic-bezier(.22,1,.36,1) both;
 }
 
 .project-card:first-child {
@@ -265,7 +255,7 @@
   column-gap: 36px;
 }
 
-.project-card:first-child .project-visual { grid-column: 1; grid-row: 1 / 6; height: 100%; min-height: 390px; }
+.project-card:first-child .project-visual { grid-column: 1; grid-row: 1 / 7; height: 100%; min-height: 390px; }
 .project-card:first-child .card-top,
 .project-card:first-child .card-stack,
 .project-card:first-child .card-desc,
@@ -396,6 +386,7 @@
   --muted: #93a6c8;
   position: relative;
   height: 205px;
+  content-visibility: auto;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--card-color) 24%, transparent);
   border-radius: 14px;
@@ -451,6 +442,7 @@
 }
 .solar-flow span { position: relative; z-index: 2; display: grid; place-items: center; min-width: 66px; min-height: 48px; padding: 8px; border: 1px solid rgba(246,173,85,0.26); border-radius: 9px; background: rgba(9,16,31,0.92); color: #ffd49b; font: 9px var(--font-mono); box-shadow: 0 12px 25px rgba(0,0,0,0.25); }
 .solar-flow i { color: rgba(246,173,85,0.5); font-style: normal; }
+.visual-solar { container-type: inline-size; }
 .solar-pulse i { position: absolute; left: 9%; top: 50%; width: 5px; height: 5px; border-radius: 50%; background: #f6ad55; box-shadow: 0 0 12px #f6ad55; animation: solar-travel 3s linear infinite; }
 .solar-pulse i:nth-child(2) { animation-delay: -1s; }
 .solar-pulse i:nth-child(3) { animation-delay: -2s; }
@@ -503,16 +495,30 @@
 .mobile-card small { display: block; margin-top: 2px; color: var(--muted); font-size: 6px; }
 .mobile-card.muted { opacity: .62; }
 
-@keyframes solar-travel { from { left: 9%; opacity: 0; } 15%, 85% { opacity: 1; } to { left: 90%; opacity: 0; } }
+@keyframes solar-travel { from { transform: translateX(0); opacity: 0; } 15%, 85% { opacity: 1; } to { transform: translateX(81cqi); opacity: 0; } }
 @keyframes bar-rise { from { height: 0; } }
 @keyframes draw-chart { to { stroke-dashoffset: 0; } }
-@keyframes projects-enter {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
+/* Give each shot depth as it enters, keeping copy fully legible. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .project-card, .reel-stage {
+      animation: project-dolly linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 36%;
+    }
+  }
 }
+@keyframes project-dolly {
+  from { translate: 0 26px; scale: .965; }
+  to { translate: none; scale: 1; }
+}
+.reel-controls button:disabled { opacity: .45; cursor: default; }
+.reel-card:not(.active) .project-visual * { animation-play-state: paused; }
+
+
 @keyframes reel-aurora {
-  from { transform: translate3d(-12%, -5%, 0) scale(.92); background: rgba(99,179,237,.08); }
-  to { transform: translate3d(95%, 20%, 0) scale(1.12); background: rgba(159,122,234,.09); }
+  from { transform: translate3d(-12%, -5%, 0) scale(.92); }
+  to { transform: translate3d(95%, 20%, 0) scale(1.12); }
 }
 
 .card-stack {
@@ -609,6 +615,7 @@
   align-self: flex-start;
   transition: opacity 0.2s ease;
 }
+.project-card:first-child .card-toggle { justify-self: start; }
 .card-toggle:hover { opacity: 0.7; }
 
 .card-repo-link {
@@ -633,19 +640,19 @@
 }
 
 @media (max-width: 768px) {
-  .projects { padding: 96px 16px 84px; border-radius: 34px 34px 0 0; }
-  .projects-heading-row { display: block; margin-bottom: 32px; }
-  .project-filters { justify-content: flex-start; margin-top: 22px; }
+  .projects { padding: 36px 16px 84px; border-radius: 34px 34px 0 0; }
+  .projects-heading-row { display: block; margin-bottom: 18px; }
+  .project-filters { justify-content: flex-start; margin-top: 16px; }
   .projects-grid { grid-template-columns: 1fr; }
   .project-card:first-child { grid-column: auto; display: flex; }
   .project-card:first-child .project-visual { min-height: 210px; height: 210px; }
   .project-card { padding: 20px; border-radius: 16px; }
   .card-title { font-size: 17px; }
   .card-desc { font-size: 15px; line-height: 1.65; }
-  .project-reel { min-height: 560px; margin: 0 calc(50% - 50vw) 60px; }
+  .project-reel { margin: 0 calc(50% - 50vw) 60px; }
   .reel-topline,
   .reel-footer { width: calc(100% - 32px); }
-  .reel-stage { height: 405px; }
+  .reel-stage { height: 334px; }
   .reel-card { width: min(78vw, 410px); --shift: calc(var(--reel-offset) * 70%); }
   .reel-card .project-visual { height: 215px; }
   .reel-watermark { font-size: 22vw; }
@@ -657,11 +664,15 @@
   .solar-flow { left: 4%; right: 4%; }
   .solar-flow span { min-width: auto; min-height: 40px; padding: 6px; font-size: 7px; }
   .solar-flow i { font-size: 8px; }
-  .project-reel { min-height: 525px; }
-  .reel-stage { height: 372px; }
+  .reel-stage { height: 298px; }
+  .reel-controls { gap: 8px; white-space: nowrap; }
+  .reel-controls button { height: 40px; }
   .reel-card { width: 82vw; }
+  .filter-btn { padding: 10px; }
+  .reel-topline { gap: 8px; }
+  .projects .section-title { font-size: clamp(24px, 8vw, 36px); }
   .reel-card .project-visual { height: 185px; }
   .reel-card-copy strong { font-size: 14px; }
-  .reel-footer { align-items: flex-start; min-height: 94px; padding-block: 18px; }
+  .reel-footer { gap: 8px; letter-spacing: .03em; align-items: flex-start; min-height: 94px; padding-block: 18px; }
   .reel-footer div { max-width: 62%; }
 }

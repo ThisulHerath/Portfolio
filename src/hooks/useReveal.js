@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-export function useReveal(threshold = 0.08) {
+export function useReveal(threshold = 0) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -16,7 +16,7 @@ export function useReveal(threshold = 0.08) {
           }
         });
       },
-      { threshold, rootMargin: "0px 0px -6% 0px" }
+      { threshold, rootMargin: "72px 0px" }
     );
 
     const targets = el.querySelectorAll(".reveal, .reveal-left, .reveal-right");

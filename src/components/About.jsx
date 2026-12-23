@@ -29,10 +29,10 @@ export default function About() {
               the full journey from data and experimentation to dependable software people can use.
             </p>
             <p>
-              My work includes an MLOps-ready churn service, an NLP classification pipeline,
-              retail sales forecasting, computer-vision emotion detection, and an agentic
-              solar-planning platform. I enjoy connecting models to APIs, interfaces,
-              automated delivery pipelines, and well-structured application code.
+              For Lanka Gem Atlas, I combined keyword and semantic search so people can
+              trace answers about Sri Lanka’s gem industry back to official guides.
+              I’ve also built a churn prediction API and worked on solar planning
+              and retail forecasting tools.
             </p>
             <p>
               I'm currently looking for an internship where I can contribute to{" "}

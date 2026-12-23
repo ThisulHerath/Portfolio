@@ -9,7 +9,6 @@ import Contact from "./components/Contact";
 import Navbar from "./components/Navbar";
 import CommandPalette from "./components/CommandPalette";
 import FloatingParticles from "./components/FloatingParticles";
-import IntroSequence from "./components/IntroSequence";
 import KineticBand from "./components/KineticBand";
 import InteractionLayer from "./components/InteractionLayer";
 import MobileDock from "./components/MobileDock";
@@ -17,6 +16,22 @@ import SeasonalLayer from "./components/SeasonalLayer";
 import "./App.css";
 
 export default function App() {
+  return (
+    <PageFrame>
+      <Hero />
+      <KineticBand />
+      <About />
+      <WorkflowLab />
+      <SignalMap />
+      <Skills />
+      <Projects />
+      <Contact />
+    </PageFrame>
+  );
+}
+
+// Keep the page content mounted and stable as the navigation highlight moves.
+function PageFrame({ children }) {
   const [activeSection, setActiveSection] = useState("hero");
 
   useEffect(() => {
@@ -52,6 +67,12 @@ export default function App() {
       if (!measureFrame) measureFrame = window.requestAnimationFrame(measureSections);
     };
 
+    const visibility = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        entry.target.classList.toggle("offscreen", !entry.isIntersecting);
+      }
+    }, { rootMargin: "120px 0px" });
+    sections.forEach((section) => visibility.observe(section));
     const resizeObserver = new ResizeObserver(queueMeasure);
     sections.forEach((section) => resizeObserver.observe(section));
 
@@ -63,6 +84,7 @@ export default function App() {
       window.removeEventListener("scroll", queueUpdate);
       window.removeEventListener("resize", queueMeasure);
       resizeObserver.disconnect();
+      visibility.disconnect();
       if (frame) window.cancelAnimationFrame(frame);
       if (measureFrame) window.cancelAnimationFrame(measureFrame);
     };
@@ -70,21 +92,13 @@ export default function App() {
 
   return (
     <div className="app" data-active-section={activeSection}>
-      <IntroSequence />
       <FloatingParticles />
       <SeasonalLayer />
       <Navbar activeSection={activeSection} />
       <CommandPalette />
       <InteractionLayer activeSection={activeSection} />
       <MobileDock activeSection={activeSection} />
-      <Hero />
-      <KineticBand />
-      <About />
-      <WorkflowLab />
-      <SignalMap />
-      <Skills />
-      <Projects />
-      <Contact />
+      {children}
     </div>
   );
 }

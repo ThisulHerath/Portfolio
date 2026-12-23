@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import "./Floatingparticles.css";
 
 // Flying geometric shapes
@@ -21,55 +21,12 @@ function generateObjects(count) {
 }
 
 export default function FloatingParticles() {
-  const canvasRef = useRef(null);
   const [objects] = useState(() => generateObjects(10));
 
-  // Canvas grid
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    let W, H;
-
-    const resize = () => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      W = window.innerWidth;
-      H = window.innerHeight;
-      canvas.width = Math.round(W * ratio);
-      canvas.height = Math.round(H * ratio);
-      canvas.style.width = `${W}px`;
-      canvas.style.height = `${H}px`;
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      drawGrid();
-    };
-
-    const drawGrid = () => {
-      ctx.clearRect(0, 0, W, H);
-      ctx.strokeStyle = "rgba(99,179,237,0.04)";
-      ctx.lineWidth = 1;
-      const step = 60;
-      for (let x = 0; x < W; x += step) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, H);
-        ctx.stroke();
-      }
-      for (let y = 0; y < H; y += step) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(W, y);
-        ctx.stroke();
-      }
-    };
-
-    resize();
-    window.addEventListener("resize", resize);
-    return () => window.removeEventListener("resize", resize);
-  }, []);
 
   return (
     <div className="particles-container" aria-hidden="true">
-      <canvas ref={canvasRef} className="grid-canvas" />
+      <div className="sky-grid" />
       <div className="aurora-field">
         <span className="aurora aurora-cyan" />
         <span className="aurora aurora-violet" />

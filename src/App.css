@@ -20,11 +20,9 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 78px;
+  scroll-padding-top: 68px;
   scrollbar-gutter: stable;
 }
-
-html.programmatic-scroll { scroll-behavior: auto; }
 
 body {
   background:
@@ -70,7 +68,7 @@ a:active { transition-duration: 80ms !important; }
 }
 .reveal.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
   will-change: auto;
 }
 
@@ -84,7 +82,7 @@ a:active { transition-duration: 80ms !important; }
 }
 .reveal-left.visible {
   opacity: 1;
-  transform: translateX(0);
+  transform: none;
   will-change: auto;
 }
 .reveal-right {
@@ -94,7 +92,7 @@ a:active { transition-duration: 80ms !important; }
 }
 .reveal-right.visible {
   opacity: 1;
-  transform: translateX(0);
+  transform: none;
   will-change: auto;
 }
 
@@ -113,7 +111,6 @@ a:active { transition-duration: 80ms !important; }
 section {
   position: relative;
   z-index: 1;
-  scroll-margin-top: 76px;
 }
 
 section:not(:first-of-type)::before {
@@ -186,47 +183,17 @@ section:not(:first-of-type)::before {
 }
 
 @keyframes section-title-settle {
-  from { letter-spacing: -.045em; opacity: .72; }
-  to { letter-spacing: -.03em; opacity: 1; }
+  from { transform: translateY(16px) scale(.965); opacity: .5; }
+  to { transform: none; opacity: 1; }
 }
 
-/* Keep decorative loops alive only while their section is relevant. */
-.app:not([data-active-section="hero"]) .hero *,
-.app:not([data-active-section="hero"]) .hero::after,
-.app:not([data-active-section="projects"]) .projects .reel-ambient,
-.app:not([data-active-section="projects"]) .projects .solar-pulse i,
-.app:not([data-active-section="projects"]) .projects .chart-line,
-.app:not([data-active-section="lab"]) .workflow-lab .signal-orbit i,
-.app:not([data-active-section="signal"]) .signal-map .signal-grid,
-.app:not([data-active-section="signal"]) .signal-map .signal-sweep,
-.app:not([data-active-section="signal"]) .signal-map .signal-links path,
-.app:not([data-active-section="signal"]) .signal-map .signal-core i,
-.app:not([data-active-section="signal"]) .signal-map .signal-node > i,
-.app:not([data-active-section="about"]) .about .gradient-text,
-.app:not([data-active-section="lab"]) .workflow-lab .gradient-text,
-.app:not([data-active-section="signal"]) .signal-map .gradient-text,
-.app:not([data-active-section="skills"]) .skills .gradient-text,
-.app:not([data-active-section="projects"]) .projects .gradient-text,
-.app:not([data-active-section="contact"]) .contact .gradient-text,
+/* Pause decorative motion outside the viewport without guessing section heights. */
+.offscreen *,
+.offscreen::after,
+.offscreen *::before,
+.offscreen *::after,
 .app:not([data-active-section="hero"]):not([data-active-section="about"]) .kinetic-track {
   animation-play-state: paused !important;
-}
-
-/* Skip paint and layout work for distant sections until they approach the viewport. */
-@supports (content-visibility: auto) {
-  .about,
-  .workflow-lab,
-  .signal-map,
-  .skills,
-  .projects,
-  .contact { content-visibility: auto; }
-
-  .about { contain-intrinsic-size: auto 980px; }
-  .workflow-lab { contain-intrinsic-size: auto 820px; }
-  .signal-map { contain-intrinsic-size: auto 900px; }
-  .skills { contain-intrinsic-size: auto 1050px; }
-  .projects { contain-intrinsic-size: auto 3600px; }
-  .contact { contain-intrinsic-size: auto 1050px; }
 }
 
 .gradient-text {
@@ -266,7 +233,7 @@ section:not(:first-of-type)::before {
     line-height: 1.15;
   }
 
-  section:not(.hero) { scroll-margin-top: 62px; }
+  html { scroll-padding-top: 62px; }
 
   /* Keep mobile rendering light while preserving the same visual language. */
   .orb { display: none !important; }
@@ -282,17 +249,7 @@ section:not(:first-of-type)::before {
   .lab-intro,
   .console-description,
   .signal-map-intro,
-  .projects-intro,
   .contact-subtitle { font-size: 16px; }
-
-  @supports (content-visibility: auto) {
-    .about { contain-intrinsic-size: auto 2250px; }
-    .workflow-lab { contain-intrinsic-size: auto 1670px; }
-    .signal-map { contain-intrinsic-size: auto 1200px; }
-    .skills { contain-intrinsic-size: auto 2350px; }
-    .projects { contain-intrinsic-size: auto 5350px; }
-    .contact { contain-intrinsic-size: auto 1650px; }
-  }
 }
 
 @media (pointer: coarse) {

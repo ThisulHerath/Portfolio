@@ -7,6 +7,23 @@
   padding: 130px 32px 90px;
 }
 
+.hero-aperture {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-aperture::before, .hero-aperture::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 56%;
+  background: linear-gradient(#050810, #071226 99%, #6bcfff);
+  animation: aperture-open .92s cubic-bezier(.2,.72,.16,1) both;
+}
+.hero-aperture::after { inset: 56% 0 0; scale: 1 -1; }
+@keyframes aperture-open { to { transform: translateY(-101%); } }
+
 .hero::after {
   content: '';
   position: absolute;
@@ -34,6 +51,7 @@
   position: relative;
   z-index: 2;
 }
+.hero-left { container-type: inline-size; }
 .hero-left,
 .hero-system { min-width: 0; }
 
@@ -54,7 +72,8 @@
 .hero-title {
   max-width: 720px;
   color: var(--text);
-  font: 800 clamp(46px, 4.5vw, 68px)/0.98 var(--font-head);
+  font: 800 clamp(30px, 4.1vw, 62px)/1.02 var(--font-head);
+  font-size: min(9.45cqi, 68px);
   letter-spacing: -0.055em;
 }
 
@@ -121,7 +140,7 @@
 .btn-outline:hover { border-color: rgba(99,179,237,0.35); background: rgba(99,179,237,0.06); }
 .btn-quiet:hover { color: var(--text); }
 
-.hero-proof { display: flex; gap: 34px; margin-top: 54px; animation: hero-rise .72s .4s cubic-bezier(.22,1,.36,1) both; }
+.hero-proof { display: flex; align-items: center; gap: 34px; margin-top: 38px; animation: hero-rise .72s .4s cubic-bezier(.22,1,.36,1) both; }
 .hero-proof div { display: flex; flex-direction: column; gap: 5px; transition: transform .3s cubic-bezier(.22,1,.36,1); }
 .hero-proof div:hover { transform: translateY(-4px); }
 .hero-proof strong { color: var(--text); font: 700 18px var(--font-head); }
@@ -173,7 +192,7 @@
 .system-state i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
 
 .system-canvas { position: relative; min-height: 500px; overflow: hidden; }
-.system-grid { position: absolute; inset: 0; overflow: hidden; background-image: linear-gradient(rgba(99,179,237,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(99,179,237,0.04) 1px, transparent 1px); background-size: 32px 32px; mask-image: radial-gradient(circle at center, black, transparent 85%); animation: system-grid-drift 16s linear infinite; }
+.system-grid { position: absolute; inset: -32px; overflow: hidden; background-image: linear-gradient(rgba(99,179,237,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(99,179,237,0.04) 1px, transparent 1px); background-size: 32px 32px; mask-image: radial-gradient(circle at center, black, transparent 85%); animation: system-grid-drift 16s linear infinite; }
 .system-grid::after {
   content: '';
   position: absolute;
@@ -246,8 +265,8 @@
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes hero-rise {
-  from { opacity: 0; transform: translateY(18px); filter: blur(4px); }
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 @keyframes title-line-in {
   from { opacity: 0; transform: translateY(112%) rotate(1.2deg); }
@@ -261,7 +280,7 @@
   from { opacity: 0; translate: 42px 12px; scale: .96; }
   to { opacity: 1; translate: 0 0; scale: 1; }
 }
-@keyframes system-grid-drift { to { background-position: 32px 32px; } }
+@keyframes system-grid-drift { to { transform: translate(32px, 32px); } }
 @keyframes system-scan { from { transform: translateY(-100%); } to { transform: translateY(650%); } }
 @keyframes core-breathe {
   0%, 100% { box-shadow: 0 0 0 10px rgba(99,179,237,.04), 0 0 58px rgba(99,179,237,.16); }
@@ -269,9 +288,9 @@
 }
 @keyframes node-float { 50% { translate: 0 -5px; } }
 @keyframes button-shine {
-  0%, 58% { left: -42%; opacity: 0; }
+  0%, 58% { transform: rotate(18deg); opacity: 0; }
   66% { opacity: 1; }
-  82%, 100% { left: 120%; opacity: 0; }
+  82%, 100% { transform: translateX(480%) rotate(18deg); opacity: 0; }
 }
 @keyframes hero-light-pass {
   0%, 62% { transform: translateX(-100%); opacity: 0; }
@@ -282,7 +301,7 @@
 @keyframes hero-orb-drift-b { to { transform: translate3d(-80px, -35px, 0) scale(.94); } }
 
 @media (max-width: 1040px) {
-  .hero-inner { grid-template-columns: 1fr; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); }
   .hero-left { text-align: center; }
   .hero-status,
   .hero-actions,
@@ -296,7 +315,7 @@
   .hero { min-height: auto; padding: 104px 16px 76px; }
   .hero-status { margin-bottom: 30px; font-size: 11px; }
   .status-location { display: none; }
-  .hero-title { max-width: 100%; font-size: clamp(30px, 9vw, 42px); }
+  .hero-title { max-width: 100%; }
   .hero-desc { font-size: 15px; line-height: 1.7; }
   .hero-actions {
     display: flex;
@@ -312,7 +331,7 @@
     padding-inline: 18px;
   }
   .btn-quiet { display: none; }
-  .hero-proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 38px; }
+  .hero-proof { justify-content: space-evenly; gap: 10px; margin-top: 32px; }
   .hero-proof strong { font-size: 14px; }
   .hero-proof span { font-size: 10px; }
   .hero-system { width: 100%; max-width: 100%; }
@@ -331,5 +350,22 @@
 }
 
 @media (max-width: 360px) {
-  .hero-title { font-size: 27px; }
+  .hero-status { font-size: 9px; }
+  .hero-eyebrow { font-size: 9px; }
+  .hero-proof span { font-size: 9px; }
+}
+
+/* Let the portrait ease toward the viewer as the opening shot leaves the screen. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .system-canvas {
+      animation: profile-closeup linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes profile-closeup {
+      from { scale: 1; }
+      to { scale: 1.09; }
+    }
+  }
 }

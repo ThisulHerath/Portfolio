@@ -1,144 +1,20 @@
 import { useState } from "react";
 import { useReveal } from "../hooks/useReveal";
+import { projects } from "../projects";
+import { AtlasArt, AtlasFilm } from "./Atlas";
 import "./Projects.css";
 
 const filters = [
-  { id: "all", label: "Selected work" },
+  { id: "all", label: "All work" },
   { id: "ai", label: "AI / ML" },
-  { id: "software", label: "Software engineering" },
+  { id: "software", label: "Software" },
 ];
 
 const spotlightFrames = new WeakMap();
 
-const projects = [
-  {
-    id: "smart-solar",
-    visual: "solar",
-    metric: "4 cooperating services",
-    category: "ai",
-    featured: true,
-    title: "Smart Solar Installation & Grid Compliance Platform",
-    subtitle: "Agentic planning system + multi-client product",
-    repo: "https://github.com/ThisulHerath/Smart-Solar-Installation-Grid-Compliance-Platform",
-    stack: ["LangGraph", "FastAPI", "Python", "ASP.NET Core", "React", "Flutter"],
-    color: "#f6ad55",
-    year: "2026",
-    highlights: [
-      "Deterministic LangGraph agents for solar sizing, compliance screening, safety checks, and equipment planning",
-      "Internal FastAPI AI service behind a single ASP.NET Core client-facing gateway",
-      "React staff console plus Flutter workflows for homeowners and field technicians",
-      "PostgreSQL persistence, JWT role controls, audit history, tests, Docker, and separate CI workflows",
-    ],
-    desc: "A team-built solar planning platform that connects homeowner surveys, site inspection, engineering review, pricing, and grid-compliance checks through a carefully separated AI service and product architecture.",
-    badge: "Featured • AI Systems",
-  },
-  {
-    id: "churn-service",
-    visual: "churn",
-    metric: "7,043 customer records",
-    category: "ai",
-    featured: true,
-    title: "Churn Prediction Service",
-    subtitle: "From model experiment to deployable API",
-    repo: "https://github.com/ThisulHerath/Telco-Customer-Churn-ML",
-    dockerImage: "https://hub.docker.com/repository/docker/00pizzalover00/churn-service/tags",
-    dataset: "https://www.kaggle.com/datasets/blastchar/telco-customer-churn",
-    stack: ["Python", "FastAPI", "Scikit-Learn", "MLflow", "Docker", "GitHub Actions"],
-    color: "#38bdf8",
-    year: "2026",
-    highlights: [
-      "End-to-end preparation, feature engineering, model training, and inference workflow",
-      "FastAPI prediction service with saved feature alignment for reliable requests",
-      "MLflow experiment artifacts and reproducible model metadata",
-      "Automated tests, image builds, tagging, and Docker Hub publishing through GitHub Actions",
-    ],
-    desc: "An individual MLOps project that takes customer churn analysis beyond a notebook and packages it as a tested, containerized prediction service.",
-    badge: "Featured • Individual",
-  },
-  {
-    id: "retail",
-    visual: "retail",
-    metric: "Forecasting + operations",
-    category: "ai",
-    featured: true,
-    title: "7 Super City: Retail Forecasting Platform",
-    subtitle: "Operational software with ML forecasting",
-    repo: "https://github.com/ThisulHerath/Web-Based-Retail-Inventory-and-Sales-Forecasting-System-with-Intelligent-Analytics-",
-    stack: ["Python", "Scikit-Learn", "React", "Express", "Supabase", "Jest"],
-    color: "#68d391",
-    year: "2026",
-    highlights: [
-      "Python forecasting service integrated with a full retail application",
-      "Sales analytics, stock visibility, low-stock alerts, and prediction workflows",
-      "Role-based portals for operational users with JWT authentication",
-      "PostgreSQL-backed inventory, customer, supplier, finance, and loyalty modules",
-    ],
-    desc: "A team project combining sales forecasting with the everyday workflows of a retail system, demonstrating how an ML capability fits inside a larger software product.",
-    badge: "Featured • Forecasting",
-  },
-  {
-    id: "nlp",
-    visual: "nlp",
-    metric: "5 evaluation metrics",
-    category: "ai",
-    title: "Toxic Comment Classification Pipeline",
-    subtitle: "NLP preprocessing, tuning, and evaluation",
-    repo: "https://github.com/ThisulHerath/Toxic-comment-detection",
-    stack: ["Python", "Scikit-Learn", "NLTK", "TF-IDF", "LinearSVC"],
-    color: "#a78bfa",
-    year: "2025",
-    highlights: [
-      "Text cleaning, tokenization, stop-word handling, and TF-IDF feature extraction",
-      "Class-imbalance handling with RandomOverSampler",
-      "SVM and LinearSVC experiments with GridSearchCV tuning",
-      "Evaluation using accuracy, precision, recall, F1, and confusion matrices",
-    ],
-    desc: "A notebook-based NLP pipeline that turns raw comments into evaluated classification models through a repeatable preprocessing and model-selection workflow.",
-    badge: "NLP • Machine Learning",
-  },
-  {
-    id: "emotion-detector",
-    visual: "vision",
-    metric: "7 emotion signals",
-    category: "ai",
-    title: "Facial Emotion Detector",
-    subtitle: "Computer-vision inference with a web interface",
-    repo: "https://github.com/ThisulHerath/EMOTION_DETECTOR",
-    stack: ["Python", "FastAPI", "OpenCV", "FER", "React", "Vite"],
-    color: "#fb7185",
-    year: "2026",
-    highlights: [
-      "Image-upload workflow for facial emotion analysis",
-      "FastAPI endpoint returning the dominant emotion and confidence distribution",
-      "OpenCV and FER-based inference with explicit no-face handling",
-      "React interface for uploading images and presenting results",
-    ],
-    desc: "A compact applied-AI project that connects computer-vision inference to a simple, understandable user experience.",
-    badge: "Computer Vision",
-  },
-  {
-    id: "univault",
-    visual: "mobile",
-    metric: "7 MongoDB models",
-    category: "software",
-    title: "UniVault: Academic Resource Platform",
-    subtitle: "Cross-platform mobile software system",
-    repo: "https://github.com/ThisulHerath/UNI-VAULT",
-    stack: ["React Native", "TypeScript", "Expo", "Node.js", "MongoDB", "Cloudinary"],
-    color: "#60a5fa",
-    year: "2026",
-    highlights: [
-      "Multi-format academic resource uploads backed by Cloudinary",
-      "Searchable notes, collections, reviews, requests, and study groups",
-      "JWT authentication with client-side session synchronization",
-      "Seven-model MongoDB data layer with indexes, hooks, and structured API flows",
-    ],
-    desc: "A full-stack mobile collaboration platform included to show the software-engineering foundation behind my AI work.",
-    badge: "Software Engineering",
-  },
-];
-
 function ProjectVisual({ type, title }) {
+  if (type === "atlas") return <div className="project-visual visual-atlas"><AtlasArt /></div>;
+
   if (type === "solar") {
     return (
       <div className="project-visual visual-solar" aria-label={`${title} system preview`}>
@@ -211,7 +87,7 @@ export default function Projects() {
   const [reelIndex, setReelIndex] = useState(0);
   const ref = useReveal();
   const visibleProjects = filter === "all" ? projects : projects.filter((project) => project.category === filter);
-  const reelProjects = visibleProjects.slice(0, 5);
+  const reelProjects = visibleProjects;
 
   const changeFilter = (nextFilter) => {
     setFilter(nextFilter);
@@ -247,8 +123,7 @@ export default function Projects() {
         <div className="projects-heading-row reveal">
           <div className="section-header">
             <span className="tag">// selected work</span>
-            <h2 className="section-title">AI First. <span className="gradient-text">Software Ready.</span></h2>
-            <p className="projects-intro">Projects chosen to show how I work across data, models, APIs, delivery pipelines, and user-facing products.</p>
+            <h2 className="section-title">Project <span className="gradient-text">reel</span></h2>
           </div>
 
           <div className="project-filters" aria-label="Filter projects">
@@ -268,11 +143,11 @@ export default function Projects() {
 
         <div className="project-reel reveal" aria-label="Interactive featured project reel">
           <div className="reel-topline">
-            <span>FEATURED SYSTEMS / {String(reelProjects.length).padStart(2, "0")}</span>
+            <span>{filter === "ai" ? "AI / ML" : filter === "software" ? "SOFTWARE" : "ALL PROJECTS"}</span>
             <div className="reel-controls">
-              <button type="button" onClick={() => moveReel(-1)} aria-label="Previous project">Prev</button>
+              <button type="button" disabled={reelProjects.length < 2} onClick={() => moveReel(-1)} aria-label="Previous project">Prev</button>
               <span>{String(reelIndex + 1).padStart(2, "0")} / {String(reelProjects.length).padStart(2, "0")}</span>
-              <button type="button" onClick={() => moveReel(1)} aria-label="Next project">Next</button>
+              <button type="button" disabled={reelProjects.length < 2} onClick={() => moveReel(1)} aria-label="Next project">Next</button>
             </div>
           </div>
 
@@ -282,6 +157,7 @@ export default function Projects() {
               let offset = index - reelIndex;
               if (offset > reelProjects.length / 2) offset -= reelProjects.length;
               if (offset < -reelProjects.length / 2) offset += reelProjects.length;
+              if (Math.abs(offset) > 2) return null;
               const isActive = offset === 0;
 
               return (
@@ -296,6 +172,7 @@ export default function Projects() {
                   }}
                   onClick={() => setReelIndex(index)}
                   aria-label={`Show ${project.title}`}
+                  tabIndex={isActive ? 0 : -1}
                   aria-current={isActive ? "true" : undefined}
                 >
                   <span className="reel-card-frame">
@@ -310,13 +187,13 @@ export default function Projects() {
             })}
           </div>
 
-          <div className="reel-footer">
+          <div className="reel-footer" aria-live="polite">
             <div>
               <span>{reelProjects[reelIndex]?.subtitle}</span>
               <strong>{reelProjects[reelIndex]?.metric}</strong>
             </div>
             <a href={reelProjects[reelIndex]?.repo} target="_blank" rel="noreferrer">
-              Open case study
+              View on GitHub
             </a>
           </div>
         </div>
@@ -385,6 +262,7 @@ export default function Projects() {
                 </button>
 
                 <div className="card-links">
+                  {project.visual === "atlas" && <AtlasFilm />}
                   <a className="card-repo-link" href={project.repo} target="_blank" rel="noreferrer" style={{ color: project.color }}>GitHub repository</a>
                   {project.dockerImage ? <a className="card-repo-link" href={project.dockerImage} target="_blank" rel="noreferrer" style={{ color: project.color }}>Docker image</a> : null}
                   {project.dataset ? <a className="card-repo-link" href={project.dataset} target="_blank" rel="noreferrer" style={{ color: project.color }}>Dataset</a> : null}

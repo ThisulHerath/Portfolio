@@ -14,9 +14,9 @@ const skillGroups = [
     category: "NLP & Applied AI",
     icon: "NLP",
     color: "var(--accent2)",
-    focus: "Exploring intelligent systems that solve practical user problems.",
-    skills: ["NLTK", "TF-IDF", "LinearSVC", "OpenCV", "LangGraph"],
-    evidence: "Built toxic-comment classification, emotion detection, and agent-based planning flows.",
+    focus: "Building search and question-answering tools with traceable sources.",
+    skills: ["Hybrid RAG", "TF-IDF", "FastEmbed", "Reranking", "Azure OpenAI", "LangGraph"],
+    evidence: "Combined keyword and semantic search in Lanka Gem Atlas to find passages for cited answers.",
   },
   {
     category: "MLOps & AI Services",
@@ -37,7 +37,7 @@ const skillGroups = [
 ];
 
 const techBadges = [
-  "Python", "Scikit-Learn", "Pandas", "NLTK", "OpenCV", "LangGraph",
+  "Python", "Scikit-Learn", "Pandas", "FastEmbed", "Azure OpenAI", "NLTK", "OpenCV", "LangGraph",
   "FastAPI", "MLflow", "Docker", "GitHub Actions", "Pytest", "React",
   "TypeScript", "Node.js", "ASP.NET Core", "Spring Boot", "PostgreSQL", "MongoDB"
 ];

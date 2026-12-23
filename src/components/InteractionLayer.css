@@ -107,3 +107,18 @@ section.section-in-view::after { animation-play-state: running; }
   .click-effects,
   .scroll-lens { display: none; }
 }
+
+@supports (animation-timeline: scroll(root block)) {
+  .scroll-progress { animation: page-progress linear both; }
+  .hud-track i { animation: hud-progress linear both; }
+  .aurora-field { animation: sky-pan linear both; }
+  .signal-lanes { animation: lanes-pan linear both; }
+  .scroll-progress, .hud-track i, .aurora-field, .signal-lanes {
+    animation-timeline: scroll(root block);
+    transition: none;
+  }
+}
+@keyframes page-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes hud-progress { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes sky-pan { from { transform: none; } to { transform: translateY(-130px); } }
+@keyframes lanes-pan { from { transform: none; } to { transform: translateY(-46px); } }

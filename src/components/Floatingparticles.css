@@ -6,7 +6,10 @@
   overflow: hidden;
 }
 
-.grid-canvas {
+.sky-grid {
+  background-image: linear-gradient(#63b3ed0a 1px, transparent 1px),
+    linear-gradient(90deg, #63b3ed0a 1px, transparent 1px);
+  background-size: 60px 60px;
   position: absolute;
   top: -8%;
   left: -8%;
@@ -75,7 +78,7 @@
   background: linear-gradient(90deg, transparent, rgba(99,179,237,.12), rgba(104,211,145,.5), transparent);
   box-shadow: 0 0 16px rgba(99,179,237,.12);
   transform: rotate(-11deg);
-  animation: signal-travel 13s linear infinite;
+  animation: sky-travel 13s linear infinite;
   will-change: transform;
 }
 
@@ -159,7 +162,7 @@
   to { transform: translate3d(28vw, -34vh, 0) scale(1.12); }
 }
 
-@keyframes signal-travel {
+@keyframes sky-travel {
   0% { transform: translate3d(-15vw, 0, 0) rotate(-11deg) scaleX(.55); opacity: 0; }
   12% { opacity: .75; }
   78% { opacity: .55; }
@@ -167,7 +170,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grid-canvas,
+  .sky-grid,
   .aurora,
   .signal-lanes span,
   .flying-obj { animation: none !important; }

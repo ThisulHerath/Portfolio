@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { smoothScrollToSection } from "../utils/smoothScroll";
+import { atlas } from "../projects";
 import "./CommandPalette.css";
 
 const commands = [
@@ -7,6 +8,7 @@ const commands = [
   { label: "Explore my AI workflow", hint: "Interactive lab", type: "section", target: "lab", icon: "◇" },
   { label: "Open the AI system map", hint: "Interactive constellation", type: "section", target: "signal", icon: "✦" },
   { label: "View selected projects", hint: "Case studies", type: "section", target: "projects", icon: "▦" },
+  { label: atlas.title, hint: "RAG copilot · GitHub", type: "link", target: atlas.repo, icon: "◇" },
   { label: "See skills and tools", hint: "Capabilities", type: "section", target: "skills", icon: "#" },
   { label: "Contact me", hint: "Internship opportunities", type: "section", target: "contact", icon: "@" },
   { label: "Open GitHub", hint: "ThisulHerath", type: "link", target: "https://github.com/ThisulHerath", icon: "GH" },
@@ -28,6 +30,7 @@ export default function CommandPalette() {
   useEffect(() => {
     const toggle = () => setOpen((value) => !value);
     const handleKey = (event) => {
+      if (document.querySelector("dialog[open]")) return;
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         toggle();

@@ -55,8 +55,8 @@ export default function SeasonalLayer() {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const pointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
     const connection = window.navigator.connection;
-    let width = window.innerWidth;
-    let height = window.innerHeight;
+    let width = 0;
+    let height = 0;
     let flakes = [];
     let flakeGroups = [];
     let frame = 0;
@@ -91,14 +91,16 @@ export default function SeasonalLayer() {
     };
 
     const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
+      // The large viewport stays stable while the mobile address bar moves.
+      const nextWidth = canvas.clientWidth;
+      const nextHeight = canvas.clientHeight;
+      if (width === nextWidth && height === nextHeight) return;
+      width = nextWidth;
+      height = nextHeight;
       const isMobile = width < 700;
       const ratio = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
       const limitedCPU = (window.navigator.hardwareConcurrency || 8) <= 4;
       const economical = limitedCPU || connection?.saveData;
@@ -112,6 +114,7 @@ export default function SeasonalLayer() {
       resizeFrame = window.requestAnimationFrame(() => {
         resizeFrame = 0;
         resize();
+        if (motionQuery.matches) paint(0, false);
       });
     };
 
@@ -163,7 +166,8 @@ export default function SeasonalLayer() {
 
     const draw = (time) => {
       if (!running) return;
-      paint(time);
+      // Keep the snowfall at display speed up to 60 fps, including on 120 Hz phones.
+      if (!previousTime || time - previousTime >= 15) paint(time);
       frame = window.requestAnimationFrame(draw);
     };
 
@@ -181,24 +185,25 @@ export default function SeasonalLayer() {
     };
 
     const updateVisibility = () => {
-      if (document.hidden) stop();
-      else start();
+      if (document.hidden || motionQuery.matches) {
+        stop();
+        if (!document.hidden) paint(0, false);
+      } else start();
     };
 
     resize();
-    if (motionQuery.matches) paint(0, false);
-    else {
-      start();
-      if (pointerQuery.matches) {
+    updateVisibility();
+    if (pointerQuery.matches) {
       window.addEventListener("pointermove", updatePointer, { passive: true });
       document.documentElement.addEventListener("pointerleave", clearPointer, { passive: true });
-      }
     }
+    motionQuery.addEventListener("change", updateVisibility);
     document.addEventListener("visibilitychange", updateVisibility);
     window.addEventListener("resize", queueResize, { passive: true });
 
     return () => {
       stop();
+      motionQuery.removeEventListener("change", updateVisibility);
       window.cancelAnimationFrame(resizeFrame);
       window.removeEventListener("pointermove", updatePointer);
       document.documentElement.removeEventListener("pointerleave", clearPointer);
@@ -226,6 +231,7 @@ export default function SeasonalLayer() {
       <button
         type="button"
         className="winter-toggle"
+        title={enabled ? "Pause snow" : "Enable snow"}
         aria-pressed={enabled}
         aria-label={`${enabled ? "Disable" : "Enable"} winter effects`}
         onClick={toggleWinter}

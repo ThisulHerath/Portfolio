@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { smoothScrollToSection } from "../utils/smoothScroll";
+import { projects } from "../projects";
+import { AtlasFilm } from "./Atlas";
 import "./Hero.css";
 
 const signals = [
@@ -46,6 +48,7 @@ export default function Hero() {
 
   return (
     <section id="hero" className="hero">
+      <div className="hero-aperture" aria-hidden="true" />
       <div className="hero-orb hero-orb-a" aria-hidden="true" />
       <div className="hero-orb hero-orb-b" aria-hidden="true" />
 
@@ -78,9 +81,8 @@ export default function Hero() {
           </div>
 
           <div className="hero-proof" aria-label="Portfolio summary">
-            <div><strong>06</strong><span>Selected builds</span></div>
-            <div><strong>AI → API</strong><span>End-to-end focus</span></div>
-            <div><strong>2026</strong><span>Internship ready</span></div>
+            <AtlasFilm teaser />
+            <div><strong>{String(projects.length).padStart(2, "0")}</strong><span>Selected builds</span></div>
           </div>
         </div>
 
