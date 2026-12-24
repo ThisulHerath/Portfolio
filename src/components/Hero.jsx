@@ -13,6 +13,7 @@ const signals = [
 const tiltFrames = new WeakMap();
 
 export default function Hero() {
+  const [showPhoto, setShowPhoto] = useState(false);
   const [activeSignal, setActiveSignal] = useState(0);
   const signal = signals[activeSignal];
 
@@ -93,23 +94,43 @@ export default function Hero() {
           onPointerLeave={resetSystem}
         >
           <div className="system-header">
-            <span>PROFILE.NODE</span>
-            <span className="system-state"><i /> ONLINE</span>
+            <span className="system-state"><i /> PROFILE.NODE</span>
+            <div className="portrait-switch" role="group" aria-label="Portrait style">
+              <button type="button" aria-pressed={!showPhoto} onClick={() => setShowPhoto(false)}>Matrix</button>
+              <button type="button" aria-pressed={showPhoto} onClick={() => setShowPhoto(true)}>Photo</button>
+            </div>
           </div>
 
-          <div className="system-canvas">
+          <div className={showPhoto ? "system-canvas show-photo" : "system-canvas"}>
             <div className="system-grid" aria-hidden="true" />
-            <div className="identity-core">
-              <div className="core-rings" aria-hidden="true"><i /><i /><i /></div>
-              <img src="/profile.jpeg" alt="Thisul Herath" />
-              <span className="core-label">TH / 01</span>
-            </div>
+            <div className="core-rings" aria-hidden="true"><i /></div>
+            <img
+              className="portrait-matrix"
+              src="/thisul-matrix.webp"
+              alt="Thisul Herath in luminous blue dots"
+              aria-hidden={showPhoto}
+              width="960"
+              height="960"
+              fetchPriority="high"
+            />
+            <img
+              className="portrait-photo"
+              src="/thisul-herath.jpg"
+              alt="Thisul Herath"
+              aria-hidden={!showPhoto}
+              width="1600"
+              height="1600"
+              fetchPriority="low"
+            />
+          </div>
 
+          <div className="system-controls">
             {signals.map((item, index) => (
               <button
                 key={item.id}
                 type="button"
-                className={`system-node node-${index + 1} ${activeSignal === index ? "active" : ""}`}
+                className="system-node"
+                aria-pressed={activeSignal === index}
                 onMouseEnter={() => setActiveSignal(index)}
                 onFocus={() => setActiveSignal(index)}
                 onClick={() => setActiveSignal(index)}
@@ -118,16 +139,10 @@ export default function Hero() {
                 <strong>{item.value}</strong>
               </button>
             ))}
-
-            <div key={signal.id} className="system-readout" aria-live="polite">
-              <span>{signal.label} SIGNAL</span>
-              <strong>{signal.value}</strong>
-              <small>{signal.note}</small>
-            </div>
           </div>
 
-          <div className="system-footer">
-            <span>PYTHON</span><span>FASTAPI</span><span>MLFLOW</span><span>DOCKER</span>
+          <div className="system-footer" aria-live="polite">
+            <span key={signal.id} className="system-readout">{signal.note}</span>
           </div>
         </div>
       </div>
